@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FEID Simulator</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/feid/feid.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/feid/login">FEID Simulator</a>
+    <nav><a href="http://localhost:5003/fap">Trang FAP</a><a href="/swagger">Swagger</a></nav>
+  </header>
+  <main class="feid-shell">
+    <section class="feid-card">
+      <div class="feid-mark">F</div>
+      <p class="eyebrow">TỔ CHỨC GIÁO DỤC FPT · DEMO</p>
+      <h1>Đăng nhập FEID</h1>
+      <p class="muted">FEID chỉ xác thực danh tính Google bằng database FEID riêng. Trang này không đọc dữ liệu FAP.</p>
+      <div id="google-button" class="google-button" aria-label="Đăng nhập bằng Google"></div>
+      <p id="status" class="muted" role="status">Đang tải đăng nhập Google…</p>
+      <div id="error" class="alert error hidden" role="alert"></div>
+      <section id="account" class="account-result hidden" aria-live="polite">
+        <div class="alert success">Xác thực FEID thành công.</div>
+        <div id="account-fields" class="grid"></div>
+      </section>
+    </section>
+  </main>
+  <script src="/feid/feid.js" type="module"></script>
+</body>
+</html>

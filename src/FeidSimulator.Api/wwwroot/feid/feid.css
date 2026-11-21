@@ -1,0 +1,8 @@
+.feid-shell { min-height: calc(100vh - 70px); display: grid; place-items: center; padding: 32px 16px; background: linear-gradient(135deg, #0f3b6d 0 46%, #f4f7fb 46%); }
+.feid-card { width: min(560px, 100%); background: white; border-radius: 20px; padding: 38px; box-shadow: 0 24px 60px rgba(5, 31, 60, .24); }
+.feid-card h1 { margin: 8px 0 10px; font-size: clamp(2rem, 6vw, 3rem); }
+.feid-mark { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: linear-gradient(135deg, #f27124, #ffb03b); color: white; font-size: 1.7rem; font-weight: 900; }
+.eyebrow { margin: 24px 0 0; color: #f27124; font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+.google-button { min-height: 44px; margin-top: 26px; }
+.account-result { margin-top: 24px; }
+@media (max-width: 640px) { .feid-card { padding: 26px 20px; } .feid-shell { background: #f4f7fb; } }

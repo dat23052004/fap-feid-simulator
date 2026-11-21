@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAP Simulator</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/fap/fap.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/fap">FAP Simulator</a>
+    <nav><a href="http://localhost:5002/feid/login">Trang FEID</a><a href="/swagger">Swagger</a></nav>
+  </header>
+  <main class="shell">
+    <section class="card hero">
+      <p class="eyebrow">DATABASE FAP RIÊNG</p>
+      <h1>Tra cứu hồ sơ FAP</h1>
+      <p class="muted">Tìm bằng Roll Number, mã cán bộ hoặc email. Dữ liệu FAP không được dùng để quyết định đăng nhập FEID hay RLAMS.</p>
+      <form id="search-form" class="search-row">
+        <label class="sr-only" for="query">Thông tin tra cứu</label>
+        <input id="query" name="query" required maxlength="254" placeholder="SE180001, CB0001 hoặc email">
+        <button class="button primary" type="submit">Tra cứu</button>
+      </form>
+      <div class="examples">
+        <button class="button example" data-query="SE180001" type="button">Sinh viên SE180001</button>
+        <button class="button example" data-query="CB0001" type="button">Cán bộ CB0001</button>
+      </div>
+      <div id="error" class="alert error hidden" role="alert"></div>
+    </section>
+    <section id="profile" class="card result hidden" aria-live="polite">
+      <h2>Thông tin cá nhân</h2>
+      <div id="profile-fields" class="grid"></div>
+    </section>
+    <section id="academic" class="card result hidden">
+      <h2>Kết quả học tập</h2>
+      <div id="summary" class="grid"></div>
+      <div id="semesters"></div>
+      <div class="two-columns">
+        <div><h3>Khen thưởng</h3><div id="rewards"></div></div>
+        <div><h3>Kỷ luật</h3><div id="disciplines"></div></div>
+      </div>
+    </section>
+  </main>
+  <script src="/fap/fap.js" type="module"></script>
+</body>
+</html>

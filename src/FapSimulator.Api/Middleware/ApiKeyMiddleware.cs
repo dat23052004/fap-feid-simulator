@@ -13,7 +13,8 @@ public sealed class ApiKeyMiddleware(
 
     public async Task InvokeAsync(HttpContext context)
     {
-        if (!context.Request.Path.StartsWithSegments("/api/v1/students"))
+        if (!context.Request.Path.StartsWithSegments("/api/v1/students") &&
+            !context.Request.Path.StartsWithSegments("/api/v1/staff"))
         {
             await next(context);
             return;

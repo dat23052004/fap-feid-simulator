@@ -156,5 +156,6 @@ public static class MockStudentData
         new("SE200048", "Demo Student 148", "student148@example.test", "Artificial Intelligence", "Hoa Lac", "Active", "Fall2026"),
         new("SE200049", "Demo Student 149", "student149@example.test", "Artificial Intelligence", "Hoa Lac", "Active", "Fall2026"),
         new("SE200050", "Demo Student 150", "student150@example.test", "Artificial Intelligence", "Hoa Lac", "Active", "Fall2026"),
+        new("HE181851", "Lê Đỗ Đức Tùng", "tunglddhe181851@fpt.edu.vn", "Software Engineering", "Hoa Lac", "Active", "Fall2026"),
     ];
 }

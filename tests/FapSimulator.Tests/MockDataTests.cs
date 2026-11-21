@@ -7,16 +7,16 @@ public sealed class MockDataTests
 {
     [Fact]
     [Trait("Type", "Boundary")]
-    public void MockData_WhenLoaded_ContainsExactly150ValidStudentRecords()
+    public void MockData_WhenLoaded_ContainsAllValidStudentRecordsAndTestAccounts()
     {
-        Assert.Equal(150, MockStudentData.Students.Count);
+        Assert.Equal(151, MockStudentData.Students.Count);
         Assert.Equal(
-            150,
+            151,
             MockStudentData.Students
                 .Select(student => student.RollNumber)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .Count());
-        Assert.Equal(150, MockAcademicData.SemestersByRollNumber.Count);
+        Assert.Equal(151, MockAcademicData.SemestersByRollNumber.Count);
 
         foreach (var student in MockStudentData.Students)
         {
@@ -33,10 +33,27 @@ public sealed class MockDataTests
             });
         }
 
-        var example = new StudentLookupService().GetAcademicRecord("dat2305204@gmail.com");
-        Assert.NotNull(example);
+        var example = AcademicGradeCalculator.BuildRecord(
+            "SE180001",
+            MockAcademicData.SemestersByRollNumber["SE180001"],
+            MockAchievementData.RewardsByRollNumber["SE180001"],
+            []);
         Assert.Equal(3.51m, example.AcademicSummary.CurrentGpa);
         Assert.Equal(34, example.AcademicSummary.AttemptedCredits);
         Assert.Equal(34, example.AcademicSummary.EarnedCredits);
+
+        var linkedEmails = new[]
+        {
+            "quynvhe182531@fpt.edu.vn",
+            "datdthe181500@fpt.edu.vn",
+            "longnhhe181326@fpt.edu.vn",
+            "tunglddhe181851@fpt.edu.vn",
+        };
+        Assert.All(linkedEmails, email =>
+        {
+            var isStudent = MockStudentData.Students.Any(student => student.StudentEmail == email);
+            var isStaff = FapStaffSeedData.Staff.Any(staff => staff.Email == email);
+            Assert.True(isStudent || isStaff, $"FAP test account {email} was not found.");
+        });
     }
 }

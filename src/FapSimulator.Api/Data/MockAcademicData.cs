@@ -156,6 +156,7 @@ public static class MockAcademicData
                 ["SE200048"] = AcademicTemplates.GroupCStrong,
                 ["SE200049"] = AcademicTemplates.GroupCAverage,
                 ["SE200050"] = AcademicTemplates.GroupCLow,
+                ["HE181851"] = AcademicTemplates.GroupAStrong,
             };
 }
 
