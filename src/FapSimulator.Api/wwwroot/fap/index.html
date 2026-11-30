@@ -16,15 +16,15 @@
     <section class="card hero">
       <p class="eyebrow">DATABASE FAP RIÊNG</p>
       <h1>Tra cứu hồ sơ FAP</h1>
-      <p class="muted">Tìm bằng Roll Number, mã cán bộ hoặc email. Dữ liệu FAP không được dùng để quyết định đăng nhập FEID hay RLAMS.</p>
+      <p class="muted">Tìm bằng Roll Number hoặc email sinh viên. FAP chỉ lưu thông tin học vụ sinh viên, không lưu cán bộ (Staff) và không dùng để quyết định đăng nhập FEID hay RLAMS.</p>
       <form id="search-form" class="search-row">
         <label class="sr-only" for="query">Thông tin tra cứu</label>
-        <input id="query" name="query" required maxlength="254" placeholder="SE180001, CB0001 hoặc email">
+        <input id="query" name="query" required maxlength="254" placeholder="HE181326, HE190001 hoặc email sinh viên">
         <button class="button primary" type="submit">Tra cứu</button>
       </form>
       <div class="examples">
-        <button class="button example" data-query="SE180001" type="button">Sinh viên SE180001</button>
-        <button class="button example" data-query="CB0001" type="button">Cán bộ CB0001</button>
+        <button class="button example" data-query="HE181326" type="button">SV đăng nhập lần đầu (HE181326)</button>
+        <button class="button example" data-query="HE190001" type="button">Ứng viên RLAMS (HE190001)</button>
       </div>
       <div id="error" class="alert error hidden" role="alert"></div>
     </section>

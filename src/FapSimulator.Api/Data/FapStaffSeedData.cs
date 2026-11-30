@@ -2,12 +2,8 @@ namespace FapSimulator.Api.Data;
 
 public static class FapStaffSeedData
 {
-    public static readonly IReadOnlyList<FapStaffSeed> Staff =
-    [
-        new("CB0001", "Đỗ Tiến Đạt", "datdthe181500@fpt.edu.vn", "Hoa Lac", "System Administration", "System Administrator", "Active"),
-        new("CB0002", "Nguyễn Văn Quý", "quynvhe182531@fpt.edu.vn", "Hoa Lac", "Campus Administration", "Campus Administrator", "Active"),
-        new("CB0003", "Nguyễn Hoàng Long", "longnhhe181326@fpt.edu.vn", "Hoa Lac", "Research Laboratory", "Lab Manager", "Active"),
-    ];
+    // FAP Simulator stores student records only; staff identities belong exclusively to FEID.
+    public static readonly IReadOnlyList<FapStaffSeed> Staff = [];
 }
 
 public sealed record FapStaffSeed(
@@ -18,4 +14,3 @@ public sealed record FapStaffSeed(
     string Department,
     string Position,
     string Status);
-

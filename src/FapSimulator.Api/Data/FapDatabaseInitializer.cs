@@ -21,6 +21,38 @@ public static class FapDatabaseInitializer
 
     private static async Task SeedAsync(FapDbContext db, CancellationToken cancellationToken)
     {
+        var activeFeidIds = MockStudentData.Students
+            .Select(student => $"FEID-STU-{student.RollNumber}")
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var activeRolls = MockStudentData.Students
+            .Select(student => student.RollNumber)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var emailOwners = MockStudentData.Students
+            .ToDictionary(
+                student => student.StudentEmail,
+                student => $"FEID-STU-{student.RollNumber}",
+                StringComparer.OrdinalIgnoreCase);
+
+        var existingPeople = await db.People.ToListAsync(cancellationToken);
+        var stalePeople = existingPeople
+            .Where(person =>
+                !string.Equals(person.PersonType, "Student", StringComparison.OrdinalIgnoreCase) ||
+                !activeFeidIds.Contains(person.FeidId) ||
+                (emailOwners.TryGetValue(person.Email, out var expectedFeidId) &&
+                 !string.Equals(expectedFeidId, person.FeidId, StringComparison.OrdinalIgnoreCase)))
+            .ToArray();
+        var existingRecords = await db.AcademicRecords.ToListAsync(cancellationToken);
+        var staleRecords = existingRecords
+            .Where(record => !activeRolls.Contains(record.RollNumber))
+            .ToArray();
+
+        if (stalePeople.Length > 0 || staleRecords.Length > 0)
+        {
+            db.People.RemoveRange(stalePeople);
+            db.AcademicRecords.RemoveRange(staleRecords);
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
         var peopleByFeidId = await db.People.ToDictionaryAsync(
             person => person.FeidId,
             StringComparer.OrdinalIgnoreCase,
@@ -72,29 +104,6 @@ public static class FapDatabaseInitializer
                 db.AcademicRecords.Add(academicRecord);
                 recordsByRollNumber.Add(student.RollNumber, academicRecord);
             }
-        }
-
-        foreach (var staff in FapStaffSeedData.Staff)
-        {
-            var feidId = $"FEID-STAFF-{staff.StaffCode}";
-            if (!peopleByFeidId.TryGetValue(feidId, out var person))
-            {
-                person = new FapPersonEntity { FeidId = feidId };
-                db.People.Add(person);
-                peopleByFeidId.Add(feidId, person);
-            }
-
-            person.Email = staff.Email;
-            person.FullName = staff.FullName;
-            person.PersonType = "Staff";
-            person.RollNumber = null;
-            person.StaffCode = staff.StaffCode;
-            person.Campus = staff.Campus;
-            person.Status = staff.Status;
-            person.Major = null;
-            person.Department = staff.Department;
-            person.Position = staff.Position;
-            person.CurrentSemester = null;
         }
 
         await db.SaveChangesAsync(cancellationToken);

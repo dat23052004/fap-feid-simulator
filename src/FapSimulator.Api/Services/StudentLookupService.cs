@@ -70,9 +70,9 @@ public sealed class StudentLookupService(FapDbContext db)
         return await db.People
             .AsNoTracking()
             .Where(person =>
-                person.Email.ToUpper() == normalized ||
-                person.RollNumber == normalized ||
-                person.StaffCode == normalized)
+                person.PersonType == "Student" &&
+                (person.Email.ToUpper() == normalized ||
+                 person.RollNumber == normalized))
             .Select(person => new FapPersonDto(
                 person.FeidId,
                 person.Email,

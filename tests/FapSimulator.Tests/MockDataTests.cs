@@ -7,16 +7,17 @@ public sealed class MockDataTests
 {
     [Fact]
     [Trait("Type", "Boundary")]
-    public void MockData_WhenLoaded_ContainsAllValidStudentRecordsAndTestAccounts()
+    public void MockData_WhenLoaded_ContainsOnlyValidStudentRecordsAndDemoStudent()
     {
-        Assert.Equal(151, MockStudentData.Students.Count);
+        Assert.Empty(FapStaffSeedData.Staff);
+        Assert.Equal(176, MockStudentData.Students.Count);
         Assert.Equal(
-            151,
+            176,
             MockStudentData.Students
                 .Select(student => student.RollNumber)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .Count());
-        Assert.Equal(151, MockAcademicData.SemestersByRollNumber.Count);
+        Assert.Equal(176, MockAcademicData.SemestersByRollNumber.Count);
 
         foreach (var student in MockStudentData.Students)
         {
@@ -34,26 +35,22 @@ public sealed class MockDataTests
         }
 
         var example = AcademicGradeCalculator.BuildRecord(
-            "SE180001",
-            MockAcademicData.SemestersByRollNumber["SE180001"],
-            MockAchievementData.RewardsByRollNumber["SE180001"],
+            "HE181326",
+            MockAcademicData.SemestersByRollNumber["HE181326"],
+            MockAchievementData.RewardsByRollNumber["HE181326"],
             []);
         Assert.Equal(3.51m, example.AcademicSummary.CurrentGpa);
         Assert.Equal(34, example.AcademicSummary.AttemptedCredits);
         Assert.Equal(34, example.AcademicSummary.EarnedCredits);
 
-        var linkedEmails = new[]
-        {
-            "quynvhe182531@fpt.edu.vn",
-            "datdthe181500@fpt.edu.vn",
-            "longnhhe181326@fpt.edu.vn",
-            "tunglddhe181851@fpt.edu.vn",
-        };
-        Assert.All(linkedEmails, email =>
-        {
-            var isStudent = MockStudentData.Students.Any(student => student.StudentEmail == email);
-            var isStaff = FapStaffSeedData.Staff.Any(staff => staff.Email == email);
-            Assert.True(isStudent || isStaff, $"FAP test account {email} was not found.");
-        });
+        Assert.Contains(
+            MockStudentData.Students,
+            student => student.StudentEmail == "longnhhe181326@fpt.edu.vn" && student.RollNumber == "HE181326");
+        Assert.DoesNotContain(
+            MockStudentData.Students,
+            student => student.StudentEmail == "long110604@gmail.com");
+        Assert.DoesNotContain(
+            MockStudentData.Students,
+            student => student.StudentEmail == "system.admin@seed3.local");
     }
 }
