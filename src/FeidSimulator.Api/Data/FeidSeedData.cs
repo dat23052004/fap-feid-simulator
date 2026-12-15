@@ -2,11 +2,13 @@ namespace FeidSimulator.Api.Data;
 
 public static class FeidSeedData
 {
-    // Synchronized with RLAMS database (25 Staff + 175 Student) plus 2 first-time FEID login demo accounts:
+    // Synchronized with RLAMS database (25 Staff + 175 Student) plus 4 FEID demo accounts (including 2 provisioned Staff without roles):
     // - First-time Staff demo   : long110604@gmail.com (Staff, CB0026 — not in RLAMS, not in FAP)
     // - First-time Student demo : longnhhe181326@fpt.edu.vn (Student, HE181326 — not in RLAMS, present in FAP)
     public static readonly IReadOnlyList<FeidAccountSeed> Accounts =
     [
+        new("FEID-STAFF-CB0027", "staff.demo01@seed3.local", "Trần Minh Đức", "Staff", "CB0027", "Active"),
+        new("FEID-STAFF-CB0028", "staff.demo02@seed3.local", "Lê Thu Trang", "Staff", "CB0028", "Active"),
         new("FEID-STAFF-CB0026", "long110604@gmail.com", "Nguyễn Hoàng Long", "Staff", "CB0026", "Active"),
         new("FEID-STU-HE181326", "longnhhe181326@fpt.edu.vn", "Nguyễn Hoàng Long", "Student", "HE181326", "Active"),
         new("FEID-STAFF-CB0001", "system.admin@seed3.local", "Phạm Quốc Bảo", "Staff", "CB0001", "Active"),
